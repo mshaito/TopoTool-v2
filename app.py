@@ -49,6 +49,16 @@ st.markdown("""
 <div class="hero"><h1>TopoTool v2.0</h1><p>Global topographic and wetness analysis</p></div>
 """,unsafe_allow_html=True)
 
+# Display developer and research credits in the main area directly below
+# the title. Keep the sidebar focused on analysis settings.
+st.markdown(
+    "**Streamlit application**  \n"
+    f"Developed by [Mohammad Shaito, Ph.D.](https://sites.google.com/view/mohammad-shaito) · Version {APP_VERSION}\n\n"
+    "**Original research tool**  \n"
+    "Qianjin Zheng, Shihab Uddin & Adnan Rajib · Hydrology and Hydroinformatics Innovation (H2I) Lab · The University of Texas at Arlington  \n"
+    f"[Original notebook]({SOURCE_NOTEBOOK}) · [H2I Lab](https://www.adnanrajib.com/)"
+)
+
 # Cache the original U.S. county URL catalog to avoid rereading it on each rerun.
 @st.cache_data(show_spinner=False)
 def catalog():
@@ -143,12 +153,6 @@ with st.sidebar:
             format_func=lambda x: {"standard":"Standard — N (recommended)","legacy":"Legacy CT-TWI — N + 1"}[x],
             help="D8 already counts the target cell. Standard matches the original deployed v1.1.9 equation. Legacy reproduces the prior CT-TWI numerator.")
     st.caption("Fixed 30 m metric grid · D8 routing · 1,000,000-cell limit.")
-    st.divider()
-    st.markdown("**Streamlit application**")
-    st.caption(f"Developed by Mohammad Shaito, Ph.D. · Version {APP_VERSION}")
-    st.markdown("**Original research tool**")
-    st.caption("Qianjin Zheng, Shihab Uddin & Adnan Rajib · Hydrology and Hydroinformatics Innovation (H2I) Lab · The University of Texas at Arlington")
-    st.markdown("[Original notebook]("+SOURCE_NOTEBOOK+") · [H2I Lab](https://www.adnanrajib.com)")
 
 # The study area (AOI) is a WGS84 polygon. It can be drawn, typed as bounds,
 # or supplied as a georeferenced vector file.
