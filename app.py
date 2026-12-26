@@ -59,6 +59,33 @@ st.markdown(
     f"[Original notebook]({SOURCE_NOTEBOOK}) · [H2I Lab](https://www.adnanrajib.com/)"
 )
 
+# Collapsible quick-start guide: keep instructions available without
+# crowding the initial display. No analysis runs when the section is opened.
+with st.expander("ℹ️ About and how to use TopoTool", expanded=False):
+    st.markdown("""
+**About TopoTool**
+
+TopoTool is a web-based GIS tool for global topographic and drainage analysis. It uses a 30 m projected grid to calculate elevation, slope, D8 flow accumulation and the Topographic Wetness Index (TWI), with optional building footprints.
+
+**How to use**
+
+1. Open **Analysis settings** in the sidebar. Choose online terrain, upload a single-band elevation GeoTIFF in meters, or select the synthetic demonstration to try the workflow.
+2. Define your **study area**. Search for a city, use your current location (with browser permission), enter coordinates, draw a polygon on the map, or upload a GeoJSON / zipped shapefile boundary.
+3. Choose optional **building footprints** and, if needed, adjust the routing buffer, minimum TWI slope and TWI convention under Advanced terrain settings. The default settings are suitable for an initial test.
+4. Click **Run topographic analysis**. Allow time for terrain processing and optional building downloads.
+5. Explore the **interactive map**, **terrain maps** and **summary & parameters**. Use **Download results** to save individual GIS layers or the complete results ZIP.
+
+**Understanding the results**
+
+- **Elevation (DEM):** terrain height in meters.
+- **Slope:** terrain steepness in degrees.
+- **Flow accumulation:** the number of contributing upstream cells.
+- **TWI:** relative potential for wetness based on contributing area and slope.
+- **Building footprints:** optional contextual overlays where data are available.
+
+**Limitations:** TWI is a terrain-based screening index, not a flood-depth prediction. The processing buffer may not capture the full upstream catchment; DEM accuracy, site conditions and building-data coverage vary. Synthetic demonstration data are not real-world observations.
+    """)
+
 # Cache the original U.S. county URL catalog to avoid rereading it on each rerun.
 @st.cache_data(show_spinner=False)
 def catalog():
